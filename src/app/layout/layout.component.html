@@ -1,0 +1,109 @@
+<mat-toolbar color="primary">
+  <span>My Application</span>
+  <span class="spacer"></span>
+  
+  <span>Welcome, Ranweer</span>
+
+  <button mat-icon-button (click)="OnLogOut()" aria-label="Logout">
+    <mat-icon>logout</mat-icon>
+  </button>
+</mat-toolbar>
+
+<div class="layout">
+  <!-- <header class="header">
+    <h1>Dashboard</h1>
+  </header> -->
+  <div class="content">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>My Application</h2>
+        <p>Welcome, Ranweer</p>
+      </div>
+      <nav>
+        <ul class="menu-list">
+          <li><a routerLink="/profile">Profile</a></li>
+          <li><a routerLink="/settings">Settings</a></li>
+          <li><a routerLink="/notifications">Notifications</a></li>
+          <li><a routerLink="/reports">Reports</a></li>
+          <li><a routerLink="/analytics">Analytics</a></li>
+          <li><a routerLink="/help">Help</a></li>
+        </ul>
+      </nav>
+    </aside>
+    <main class="main-content">
+      <!-- Dashboard content will render here -->
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>
+
+<style>
+  .layout {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+  }
+
+  
+
+  .content {
+    display: flex;
+    flex: 1;
+  }
+
+  .sidebar {
+    width: 250px;
+    background-color: #2c3e50;
+    color: #ecf0f1;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+  }
+
+  /* .sidebar-header {
+    padding: 20px;
+    text-align: center;
+    border-bottom: 1px solid #34495e;
+  }
+
+  .sidebar-header h2 {
+    margin: 0;
+    font-size: 1.5rem;
+  }
+
+  .sidebar-header p {
+    margin: 5px 0 0;
+    font-size: 1rem;
+    color: #bdc3c7;
+  } */
+
+  .menu-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex-grow: 1;
+  }
+
+  .menu-list li {
+    border-bottom: 1px solid #34495e;
+  }
+
+  .menu-list li a {
+    display: block;
+    padding: 15px 20px;
+    color: #ecf0f1;
+    text-decoration: none;
+    font-size: 1.1rem;
+  }
+
+  .menu-list li a:hover {
+    background-color: #34495e;
+  }
+
+  .main-content {
+    flex: 1;
+    padding: 20px;
+    background-color: #ecf0f1;
+    overflow-y: auto;
+  }
+</style>

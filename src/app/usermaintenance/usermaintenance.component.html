@@ -1,0 +1,35 @@
+<div class="user-maintenance">
+  <h1 class="page-title">Add User</h1>
+
+  <form class="user-form" (ngSubmit)="onSubmit(userForm)" #userForm="ngForm">
+    <mat-form-field appearance="fill" class="form-field">
+      <mat-label>First Name</mat-label>
+      <input matInput placeholder="Enter first name" name="firstName" [(ngModel)]="userDetails.firstName" required>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="form-field">
+      <mat-label>Last Name</mat-label>
+      <input matInput placeholder="Enter last name" name="lastName" [(ngModel)]="userDetails.lastName" required>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="form-field">
+      <mat-label>Email</mat-label>
+      <input matInput type="email" placeholder="Enter email" name="email" [(ngModel)]="userDetails.email" required>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="form-field">
+      <mat-label>Username</mat-label>
+      <input matInput placeholder="Enter username" name="username" [(ngModel)]="userDetails.username" required>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="form-field">
+      <mat-label>Password</mat-label>
+      <input matInput type="password" placeholder="Enter password" name="password" [(ngModel)]="userDetails.password" required>
+    </mat-form-field>
+
+    <div class="form-actions">
+      <button mat-raised-button color="primary" type="submit" (click)="addUser()">Save</button>
+      <button mat-button type="reset">Reset</button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,73 @@
+<div class="settings">
+  <h1>Settings</h1>
+
+  <form (ngSubmit)="saveSettings()">
+    <mat-form-field appearance="fill">
+      <mat-label>Name</mat-label>
+      <input matInput [(ngModel)]="user.name" name="name">
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Email</mat-label>
+      <input matInput type="email" [(ngModel)]="user.email" name="email">
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Phone</mat-label>
+      <input matInput [(ngModel)]="user.phone" name="phone">
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Theme</mat-label>
+      <mat-select [(ngModel)]="user.theme" name="theme">
+        <mat-option value="light">Light</mat-option>
+        <mat-option value="dark">Dark</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Language</mat-label>
+      <mat-select [(ngModel)]="user.language" name="language">
+        <mat-option value="en">English</mat-option>
+        <mat-option value="es">Spanish</mat-option>
+        <mat-option value="fr">French</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-slide-toggle [(ngModel)]="user.notifications.email" name="emailNotifications">
+      Email Notifications
+    </mat-slide-toggle>
+
+    <mat-slide-toggle [(ngModel)]="user.notifications.sms" name="smsNotifications">
+      SMS Notifications
+    </mat-slide-toggle>
+
+    <button mat-raised-button color="primary" type="submit">Save</button>
+  </form>
+</div>
+
+<style>
+  .settings {
+    padding: 20px;
+    max-width: 600px;
+    margin: 0 auto;
+    background: #f9f9f9;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  h1 {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  mat-form-field {
+    width: 100%;
+  }
+</style>

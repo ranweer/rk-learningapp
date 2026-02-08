@@ -1,0 +1,33 @@
+<div class="terms-container">
+  <div class="terms-header">
+    <mat-checkbox 
+      (change)="onCheckboxChange($event.checked)"
+      color="primary">
+      I accept the Terms and Conditions
+    </mat-checkbox>
+    <button 
+      mat-button 
+      type="button"
+      (click)="toggleTermsVisibility()">
+      <mat-icon>{{ showTerms ? 'expand_less' : 'expand_more' }}</mat-icon>
+      {{ showTerms ? 'Hide' : 'Show' }} Terms
+    </button>
+  </div>
+
+  <div class="terms-content" *ngIf="showTerms">
+    <h4>Terms and Conditions</h4>
+    <p>By creating an account, you agree to:</p>
+    <ul>
+      <li>Provide accurate and complete information</li>
+      <li>Maintain the security of your account</li>
+      <li>Accept our Privacy Policy</li>
+      <li>Not misuse the platform</li>
+      <li>Comply with all applicable laws</li>
+    </ul>
+    <p><small>Last updated: January 27, 2026</small></p>
+  </div>
+
+  <div class="debug-box">
+    <small>📤 @Output to parent: Accepted = {{ accepted }}</small>
+  </div>
+</div>

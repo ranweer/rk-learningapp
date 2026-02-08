@@ -1,0 +1,212 @@
+<!-- ============================================ -->
+<!-- LEARNING: Signup Component Template -->
+<!-- Demonstrates: Directives, Async Pipe, TrackBy, ViewChild -->
+<!-- ============================================ -->
+
+<div class="signup-container">
+  <mat-card class="signup-card">
+    <mat-card-header>
+      <!-- LEARNING: Custom Attribute Directive (appHighlight) -->
+      <mat-card-title appHighlight [highlightColor]="'#3f51b5'">
+        Create Account
+      </mat-card-title>
+      <mat-card-subtitle>Fill in your details to get started</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formGroup]="signupForm" (ngSubmit)="onSubmit()">
+        
+        <!-- ============================================ -->
+        <!-- Personal Information Section -->
+        <!-- ============================================ -->
+        <div class="form-section">
+          <h3>Personal Information</h3>
+          
+          <div class="form-row">
+            <mat-form-field appearance="outline" class="half-width">
+              <mat-label>First Name</mat-label>
+              <input matInput formControlName="firstName" placeholder="John">
+              
+              <mat-error *ngIf="hasError('firstName', 'required')">
+                First name is required
+              </mat-error>
+              <mat-error *ngIf="hasError('firstName', 'minlength')">
+                Minimum 2 characters required
+              </mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="half-width">
+              <mat-label>Last Name</mat-label>
+              <input matInput formControlName="lastName" placeholder="Doe">
+             
+              <mat-error *ngIf="hasError('lastName', 'required')">
+                Last name is required
+              </mat-error>
+              <mat-error *ngIf="hasError('lastName', 'minlength')">
+                Minimum 2 characters required
+              </mat-error>
+            </mat-form-field>
+          </div>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Email Address</mat-label>
+            <input matInput type="email" formControlName="email" placeholder="john.doe@example.com">
+             
+            <mat-error *ngIf="hasError('email', 'required')">
+              Email is required
+            </mat-error>
+            <mat-error *ngIf="hasError('email', 'email')">
+              Please enter a valid email
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Phone Number</mat-label>
+            <input matInput type="tel" formControlName="phone" placeholder="+1234567890">
+            
+            <mat-error *ngIf="hasError('phone', 'required')">
+              Phone number is required
+            </mat-error>
+            <mat-error *ngIf="hasError('phone', 'pattern')">
+              Invalid phone number format
+            </mat-error>
+          </mat-form-field>
+
+          <!-- ============================================ -->
+          <!-- LEARNING: Async Pipe with TrackBy -->
+          <!-- ============================================ -->
+          <!-- The async pipe automatically subscribes to the Observable -->
+          <!-- and unsubscribes when the component is destroyed -->
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Country</mat-label>
+            <input matInput formControlName="countrySearch" placeholder="Search country...">
+
+          </mat-form-field>
+
+          <div class="countries-list">
+            <!-- LEARNING: TrackBy optimization for *ngFor -->
+            <!-- Without trackBy: Angular recreates all elements on change -->
+            <!-- With trackBy: Angular only updates changed items -->
+            <div 
+              *ngFor="let country of (filteredCountries$ | async); trackBy: trackByCountryId"
+              class="country-item"
+              [class.selected]="signupForm.get('country')?.value === country.code"
+              (click)="signupForm.patchValue({country: country.code})"
+              appHighlight
+              [highlightColor]="'#e3f2fd'">
+              <span class="country-flag">{{ country.code }}</span>
+              <span class="country-name">{{ country.name }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- Password Section with Child Component -->
+        <!-- ============================================ -->
+        <div class="form-section">
+          <h3>Security</h3>
+          
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Password</mat-label>
+            <input 
+              matInput 
+              [type]="'password'" 
+              formControlName="password" 
+              placeholder="Enter strong password">
+       
+            <mat-error *ngIf="hasError('password', 'required')">
+              Password is required
+            </mat-error>
+            <mat-error *ngIf="hasError('password', 'minlength')">
+              Minimum 8 characters required
+            </mat-error>
+          </mat-form-field>
+
+          <!-- ============================================ -->
+          <!-- LEARNING: Child Component with @Input & @Output -->
+          <!-- ============================================ -->
+          <!-- Parent passes data to child via @Input -->
+          <!-- Child sends events to parent via @Output -->
+          <app-password-strength
+            [password]="signupForm.get('password')?.value"
+            (strengthChange)="onPasswordStrengthChange($event)"
+            (visibilityToggle)="onPasswordVisibilityToggle($event)">
+          </app-password-strength>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Confirm Password</mat-label>
+            <input matInput type="password" formControlName="confirmPassword" placeholder="Re-enter password">
+          
+            <mat-error *ngIf="hasError('confirmPassword', 'required')">
+              Please confirm your password
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- LEARNING: Custom Structural Directive -->
+        <!-- ============================================ -->
+        <!-- This directive shows content after a delay -->
+        <div *appShowAfterDelay="1000" class="info-message">
+         
+          <span>Your password must be at least 8 characters long and include numbers and special characters.</span>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- Terms and Conditions with Child Component -->
+        <!-- ============================================ -->
+        <div class="form-section">
+          <!-- LEARNING: @ViewChild - Referenced child component -->
+          <app-terms-conditions
+            (acceptedChange)="onTermsChange($event)">
+          </app-terms-conditions>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- Action Buttons -->
+        <!-- ============================================ -->
+        <div class="button-group">
+          <button 
+            mat-raised-button 
+            color="primary" 
+            type="submit"
+            class="full-width"
+            [disabled]="signupForm.invalid || !termsAccepted">
+           
+            Create Account
+          </button>
+
+          <button 
+            mat-button 
+            type="button"
+            (click)="checkPasswordStrength()"
+            class="full-width">
+            Check Password Strength (ViewChild Demo)
+          </button>
+
+          <button 
+            mat-button 
+            type="button"
+            (click)="checkTermsStatus()"
+            class="full-width">
+            <mat-icon>check_circle</mat-icon>
+            Check Terms Status (ViewChild Demo)
+          </button>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- Debug Info (OnPush Strategy Demo) -->
+        <!-- ============================================ -->
+        <div class="debug-info" *appShowAfterDelay="500">
+          <h4>Component State (OnPush Strategy):</h4>
+          <p>Password Strength: {{ passwordStrength }}/5</p>
+          <p>Terms Accepted: {{ termsAccepted }}</p>
+          <p>Form Valid: {{ signupForm.valid }}</p>
+          <p>Change Detection: OnPush</p>
+          <!-- LEARNING: Async pipe automatically triggers change detection -->
+          <p>Total Countries: {{ (countries$ | async)?.length }}</p>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

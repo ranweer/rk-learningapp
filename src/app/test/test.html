@@ -1,0 +1,31 @@
+<div style="border: 2px solid red; padding: 20px; margin: 20px;">
+  <h2 style="color: blue; font-size: 24px;">Add User</h2>
+  
+  <form (ngSubmit)="onSubmit()">
+    <div style="margin-bottom: 15px;">
+      <label style="font-weight: bold; display: block;">Username:</label>
+      <input 
+        type="text" 
+        [(ngModel)]="username" 
+        name="username"
+        style="width: 100%; padding: 10px; border: 2px solid blue; font-size: 16px;">
+    </div>
+    
+    <button 
+      type="submit" 
+      style="background-color: green; color: white; padding: 15px 30px; font-size: 18px; border: none; cursor: pointer;">
+      Add User
+    </button>
+  </form>
+</div>
+  
+  <hr>
+  
+  <h2>User List</h2>
+  <div *ngFor="let user of arr">
+    <p>Name: {{ user.name1 }}</p>
+    <p>Password: {{ user.password1 }}</p>
+    <p>Address: {{ user.address1 }}</p>
+    <hr>
+  </div>
+<!-- </div> -->
